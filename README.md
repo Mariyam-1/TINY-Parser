@@ -24,8 +24,6 @@ A C++17 implementation of a recursive-descent parser for the TINY programming la
 ```text
 .
 |-- CMakeLists.txt
-|-- main.cpp                 # Scanner executable entry point
-|-- input.txt                # Example scanner input
 |-- Parser/
 |   |-- main.cpp             # GUI executable entry point
 |   |-- gui/                 # SDL2 GUI, font, and tree renderer
@@ -35,9 +33,7 @@ A C++17 implementation of a recursive-descent parser for the TINY programming la
 |-- Parser_Plan/
 |   |-- Parser_Function_Assignment.md
 |   `-- Team_Roles_and_Responsibilities.md
-|-- test_cases/              # Scanner input test cases
-|-- ParserProjectDescription_2026.pdf
-`-- TINY_Scanner_Project_Report.pdf
+`-- test_cases/              # Scanner input test cases
 ```
 
 ## Requirements
@@ -60,20 +56,7 @@ cmake -S . -B build
 cmake --build build
 ```
 
-This creates:
-
-- `build/tiny_scanner` - command-line scanner
-- `build/tiny_parser` - SDL2 GUI parser
-
-## Run the scanner
-
-Use an input source file and optionally an output file:
-
-```bash
-./build/tiny_scanner input.txt output.txt
-```
-
-If no arguments are provided, the scanner reads `input.txt` and writes `output.txt`.
+This creates `build/tiny_parser`, the SDL2 GUI parser executable.
 
 ## Run the GUI
 
@@ -98,18 +81,6 @@ In the GUI:
 Blank lines in token input are allowed. Valid token names and examples are documented in `Parser/include/Token.h` and `Parser_Plan/`.
 
 ## Run tests
-
-### Scanner test cases
-
-Run the scanner for each file in `test_cases/` and inspect the generated output:
-
-```bash
-mkdir -p test-results
-for input in test_cases/*.in.txt; do
-  name=$(basename "$input" .in.txt)
-  ./build/tiny_scanner "$input" "test-results/$name.actual.txt"
-done
-```
 
 ### Parser token tests
 
