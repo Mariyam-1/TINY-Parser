@@ -106,3 +106,12 @@ their assigned implementation area and not another member's files.
 The assignment is limited to remaining TODO functions. Completed parser
 helpers, AST support, token loading, statement dispatch, GUI, font, and tree
 renderer code are shared starter infrastructure and are not member assignments.
+
+## Copilot CLI member skill
+
+This repository includes the `/tiny-parser-member` skill at
+`.github/skills/tiny-parser-member/SKILL.md`.
+
+The skill detects the active member branch and applies that member's remaining
+TODO scope and file boundaries. Invoke it with `/tiny-parser-member` or let
+Copilot select it for member-specific TINY parser work.
