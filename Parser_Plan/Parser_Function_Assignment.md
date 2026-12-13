@@ -8,19 +8,26 @@ This document defines the implementation responsibilities for the TINY recursive
 - Member 2 owns control-statement parsing.
 - Member 3 owns basic-statement parsing.
 - Member 4 owns expression parsing.
-- Member 5 owns term parsing and token loading.
-- Member 6 owns factor parsing and the SDL2 GUI.
+- Member 5 owns term parsing and validates the completed token loader.
+- Member 6 owns factor parsing and validates the factor/AST/GUI integration.
 
-## Function Ownership
+## Remaining Function Ownership
 
-| Member | Assignment | Files |
+| Member | Remaining work | File |
 | --- | --- | --- |
-| Member 1 | Parser core and shared architecture | `Parser/include/Token.h`, `Parser/include/AST.h`, `Parser/include/Parser.h`, `Parser/src/ParserCore.cpp` |
-| Member 2 | Control statements | `Parser/src/Statements.cpp` |
-| Member 3 | Basic statements | `Parser/src/BasicStatements.cpp` |
-| Member 4 | Expression parsing | `Parser/src/Expressions.cpp` |
-| Member 5 | Terms and token input | `Parser/src/Terms.cpp`, `Parser/src/TokenLoader.cpp`, `Parser/include/TokenLoader.h` |
-| Member 6 | Factors and GUI | `Parser/src/Factors.cpp`, `Parser/gui/*` |
+| Member 1 | `parseProgram()` | `Parser/src/ParserCore.cpp` |
+| Member 2 | `parseStatementSequence()`, `parseIfStmt()`, `parseRepeatStmt()` | `Parser/src/Statements.cpp` |
+| Member 3 | `parseAssignStmt()`, `parseReadStmt()`, `parseWriteStmt()` | `Parser/src/BasicStatements.cpp` |
+| Member 4 | Comparison branch and `+`/`-` loop | `Parser/src/Expressions.cpp` |
+| Member 5 | `*`/`/` loop in `parseTerm()` | `Parser/src/Terms.cpp` |
+| Member 6 | `parseFactor()` | `Parser/src/Factors.cpp` |
+
+## Already Implemented
+
+`Parser/include/Token.h`, `Parser/include/AST.h`, `Parser/include/Parser.h`,
+the parser constructor/helpers, `Parser::parse()`, `parseStatement()`,
+`Parser/src/TokenLoader.cpp`, `Parser/include/TokenLoader.h`, and all
+`Parser/gui/*` files are starter infrastructure. They are not member TODOs.
 
 ## Independent Work Rule
 

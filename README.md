@@ -102,3 +102,7 @@ All member branches start from the same `main` base commit:
 
 The split is organized for independent file ownership. Members should edit only
 their assigned implementation area and not another member's files.
+
+The assignment is limited to remaining TODO functions. Completed parser
+helpers, AST support, token loading, statement dispatch, GUI, font, and tree
+renderer code are shared starter infrastructure and are not member assignments.
