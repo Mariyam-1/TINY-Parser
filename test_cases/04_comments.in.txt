@@ -1,0 +1,3 @@
+{ valid comment with words and symbols := + - @ }
+read value; { inline comment }
+write value

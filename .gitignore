@@ -1,0 +1,59 @@
+# CMake build directories and generated files
+build/
+build*/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+
+# Compilers and binaries
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.a
+*.lib
+*.exe
+*.out
+
+# Scanner/GUI generated output
+output.txt
+test_results/
+
+# IDE and editor settings
+.vscode/
+.idea/
+*.sln
+*.suo
+*.vcxproj
+*.vcxproj.filters
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary, log, and crash files
+*.tmp
+*.temp
+*.log
+*.pid
+core
+core.*
+*.stackdump
+
+# Local environment and credential files
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+credentials.json
