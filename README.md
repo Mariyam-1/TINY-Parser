@@ -90,3 +90,17 @@ The planning documents describe the intended implementation phases and assigned 
 
 - `Parser_Plan/Parser_Function_Assignment.md`
 - `Parser_Plan/Team_Roles_and_Responsibilities.md`
+
+## Member branches
+
+All member branches start from the same `main` base commit:
+
+- `member-1-parser-core-shared`
+- `member-2-control-statements`
+- `member-3-basic-statements`
+- `member-4-expression-parsing`
+- `member-5-terms-token-input`
+- `member-6-factors-gui`
+
+The split is organized for independent file ownership. Members should edit only
+their assigned implementation area and not another member's files.

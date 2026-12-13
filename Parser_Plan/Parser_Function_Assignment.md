@@ -708,7 +708,7 @@ changing the parser or loader interfaces.
 
 | Member | Functions | File(s) |
 | --- | --- | --- |
-| Member 1 | `parse`, `parseProgram`, `match`/`expect`/`advance`/`error` (provided), `tokenName`/`tokenTypeFromName`/`describeToken`, AST helpers including `addChild` | `Parser/include/Token.h`, `Parser/include/AST.h`, `Parser/include/Parser.h`, `Parser/src/ParserCore.cpp`, `Parser/main.cpp`, `CMakeLists.txt` |
+| Member 1 | `parse`, `parseProgram`, `match`/`expect`/`advance`/`error` (provided), `tokenName`/`tokenTypeFromName`/`describeToken`, AST helpers including `addChild` | `Parser/include/Token.h`, `Parser/include/AST.h`, `Parser/include/Parser.h`, `Parser/src/ParserCore.cpp` |
 | Member 2 | `parseStatementSequence`, `parseStatement` (provided dispatch), `parseIfStmt`, `parseRepeatStmt` | `Parser/src/Statements.cpp` |
 | Member 3 | `parseAssignStmt`, `parseReadStmt`, `parseWriteStmt` | `Parser/src/BasicStatements.cpp` |
 | Member 4 | `parseExpression`, `parseSimpleExpression` (call chain provided, branches TODO) | `Parser/src/Expressions.cpp` |

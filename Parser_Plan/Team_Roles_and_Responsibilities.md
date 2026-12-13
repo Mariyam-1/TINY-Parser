@@ -483,43 +483,40 @@ factorial and arithmetic tests.
 
 ## Comparison table
 
-| Member | Main files | Remaining TODO | Hardest part | Depends on | Est. effort | Complexity |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 — Core & Architecture | `Token.h`, `AST.h`, `Parser.h`, `ParserCore.cpp`, `main.cpp`, `CMakeLists.txt` | `parseProgram` | correct integration + error model | Member 2 | 3–5 h | Medium |
-| 2 — Control Statements | `Statements.cpp` | 3 functions | sequence/semicolon rules + nesting | 1, 3, 4 | 5–7 h | Medium–High |
-| 3 — Basic Statements | `BasicStatements.cpp` | 3 functions | clean AST shapes + error paths | 1, 4 | 4–6 h | Medium |
-| 4 — Expressions | `Expressions.cpp` | 2 branches | precedence + associativity | 1, 5 | 3–5 h | Medium |
-| 5 — Terms & Token Input | `Terms.cpp`, `TokenLoader.cpp`, `TokenLoader.h` | `parseTerm` loop | associativity; loader already provided | 1, 6 | 2–4 h | Medium |
-| 6 — Factors & GUI | `Factors.cpp`, `gui/*` | `parseFactor` | grammar edge cases; GUI/renderer provided | 1, 4, 5 | 3–5 h | Medium–High |
+| Member | Main files | Remaining TODO | Independent deliverable | Complexity |
+| --- | --- | --- | --- | --- |
+| 1 — Core & Architecture | `Parser/include/Token.h`, `Parser/include/AST.h`, `Parser/include/Parser.h`, `Parser/src/ParserCore.cpp` | `parseProgram` | Core parser entry and shared parser interfaces | Medium |
+| 2 — Control Statements | `Parser/src/Statements.cpp` | 3 functions | Statement sequence, if, and repeat parsing | Medium–High |
+| 3 — Basic Statements | `Parser/src/BasicStatements.cpp` | 3 functions | Assignment, read, and write parsing | Medium |
+| 4 — Expressions | `Parser/src/Expressions.cpp` | 2 branches | Comparison and additive-expression parsing | Medium |
+| 5 — Terms & Token Input | `Parser/src/Terms.cpp`, `Parser/src/TokenLoader.cpp`, `Parser/include/TokenLoader.h` | `parseTerm` loop | Multiplicative terms and token-file input | Medium |
+| 6 — Factors & GUI | `Parser/src/Factors.cpp`, `Parser/gui/*` | `parseFactor` | Factors, desktop GUI, font, and tree rendering | Medium |
 
-Work is intentionally not "equal number of functions". Member 6 owns the GUI
-files and therefore carries review/screenshot responsibility; Member 1 owns the
-shared interfaces and final integration. Members 3 and 4 can help with
-testing/screenshots. If a member finishes early, help with acceptance tests
-without taking another member's file ownership.
+The assignment is file-ownership fair: every member owns one implementation
+area, and no member may edit another member's implementation files. The
+members have independent starting points and can work in parallel. Parser
+functions naturally call one another at runtime, but that is not a branch or
+file-editing dependency.
 
 ---
 
-## Implementation dependencies
+## Independent work policy
+
+All six member branches start from the same `main` commit and may be developed
+without waiting for another member's implementation branch:
 
 ```text
-Phase 0  (done)      Token.h, AST.h, Parser.h, TokenLoader.h,
-                     parser helpers, parse(), parseStatement dispatch,
-                     TokenLoader.cpp, GUI pipeline, generic tree renderer
-Phase 1                Member 6: parseFactor
-Phase 2  (parallel)    Member 6: verify GUI/tree rendering
-                       Member 5: parseTerm loop (loader already done)
-Phase 3                Member 4: parseSimpleExpression loop, parseExpression
-Phase 4                Member 3: parseAssignStmt, parseReadStmt, parseWriteStmt
-Phase 5                Member 2: parseIfStmt, parseRepeatStmt,
-                              parseStatementSequence (dispatch done)
-Phase 6                Member 1: parseProgram + end-to-end verification
-Phase 7                Everyone: integration, acceptance tests, screenshots
+member-1-parser-core-shared
+member-2-control-statements
+member-3-basic-statements
+member-4-expression-parsing
+member-5-terms-token-input
+member-6-factors-gui
 ```
 
-Members 5 and 6 can start immediately because their first tasks sit at the
-bottom of the expression chain; Member 1's `parseProgram` finishes last. The
-provided infrastructure means no member needs to wait for helpers or GUI wiring.
+Each branch contains the complete starter project. Members change only their
+own implementation files. Shared behavior is retained in `main`; integration
+happens only after the team reviews and merges member work.
 
 ---
 
