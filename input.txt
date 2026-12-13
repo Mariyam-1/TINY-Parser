@@ -1,7 +1,0 @@
-{ Large scanner regression input }}
-read number;
-fact : 1.2;
-count := 1;
-
-if number123 < 0 then
-  write 0
