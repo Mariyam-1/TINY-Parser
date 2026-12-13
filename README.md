@@ -1,10 +1,9 @@
 # TINY Parser
 
-A C++17 implementation of a recursive-descent parser for the TINY programming language. The project combines the existing TINY scanner, a parser with AST construction, token-list input, and an SDL2 desktop GUI.
+A C++17 implementation of a recursive-descent parser for the TINY programming language. The project provides parser AST construction, token-list input, and an SDL2 desktop GUI.
 
 ## Features
 
-- TINY lexical scanner
 - Recursive-descent parser for TINY programs
 - AST construction and syntax-tree rendering
 - Token input through pasted text or a token file
@@ -33,7 +32,6 @@ A C++17 implementation of a recursive-descent parser for the TINY programming la
 |-- Parser_Plan/
 |   |-- Parser_Function_Assignment.md
 |   `-- Team_Roles_and_Responsibilities.md
-`-- test_cases/              # Scanner input test cases
 ```
 
 ## Requirements

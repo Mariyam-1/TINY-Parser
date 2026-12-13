@@ -28,13 +28,6 @@ target_include_directories(tiny_parser_core PUBLIC Parser/include)
 target_compile_features(tiny_parser_core PUBLIC cxx_std_17)
 
 # ---------------------------------------------------------------------------
-# Existing scanner executable. Its source is unchanged apart from including the
-# shared Token.h; command-line behaviour and output format are identical.
-# ---------------------------------------------------------------------------
-add_executable(tiny_scanner main.cpp)
-target_include_directories(tiny_scanner PRIVATE Parser/include)
-
-# ---------------------------------------------------------------------------
 # GUI desktop executable (mandatory deliverable).
 # SDL2 is used only by the GUI layer; the parser core has no GUI dependency.
 # Primarily discovered through SDL2's CMake package, falling back to pkg-config.
