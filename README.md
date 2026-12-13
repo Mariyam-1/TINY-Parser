@@ -110,7 +110,8 @@ renderer code are shared starter infrastructure and are not member assignments.
 ## Copilot CLI member skill
 
 This repository includes the `/tiny-parser-member` skill at
-`.github/skills/tiny-parser-member/SKILL.md`.
+`.agents/skills/tiny-parser-member/SKILL.md`, with a compatibility copy at
+`.claude/skills/tiny-parser-member/SKILL.md`.
 
 The skill detects the active member branch and applies that member's remaining
 TODO scope and file boundaries. Invoke it with `/tiny-parser-member` or let
