@@ -1,2 +1,0 @@
-read inputName;
-if inputName < 10 then write inputName else repeat until end
